@@ -8,27 +8,54 @@
     app:cardCornerRadius="8dp"
     app:cardElevation="4dp"
     android:foreground="?attr/selectableItemBackground">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:orientation="vertical">
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/taskName"
+
+        <ImageButton
+            android:id="@+id/completeButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Task Name"
-            style="@style/HeaderTextStyle"/>
+            android:scaleX="1.5"
+            android:scaleY="1.5"
+            android:background="?attr/selectableItemBackground"
+            android:padding="8dp"
+            android:src="@drawable/uncheck_image"
+            android:contentDescription="Mark task as complete" />
 
-        <TextView
-            android:id="@+id/taskDescription"
-            android:layout_width="wrap_content"
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Task Description"
-            style="@style/BodyTextStyle"
-            android:layout_marginTop="4dp"/>
+            android:padding="16dp"
+            android:orientation="vertical">
+
+
+
+
+            <TextView
+                android:id="@+id/taskName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Task Name"
+                style="@style/HeaderTextStyle"/>
+
+            <TextView
+                android:id="@+id/taskDescription"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Task Description"
+                style="@style/BodyTextStyle"
+                android:layout_marginTop="4dp"/>
+
+
+        </LinearLayout>
 
     </LinearLayout>
+
+
+
 </androidx.cardview.widget.CardView>

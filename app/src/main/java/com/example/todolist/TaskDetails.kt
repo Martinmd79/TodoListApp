@@ -37,6 +37,7 @@ class TaskDetails : BottomSheetDialogFragment() {
                 taskViewModel.addTask(newTask) // Add the new task
             }
 
+
             // Clear input fields after saving
             taskNameEditText.setText("")
             taskDescEditText.setText("")

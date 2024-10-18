@@ -15,10 +15,11 @@ class TaskViewModel : ViewModel() {
     }
 
     // Method to update an existing task
-    fun updateTask(position: Int, updatedTask: TaskItem) {
+    fun updateTask(task: TaskItem) {
         val currentList = taskList.value ?: mutableListOf()
-        if (position >= 0 && position < currentList.size) {
-            currentList[position] = updatedTask
+        val index = currentList.indexOf(task)
+        if (index >= 0) {
+            currentList[index] = task
             taskList.value = currentList
         }
     }
