@@ -23,16 +23,16 @@ class MainActivity : AppCompatActivity() {
         recyclerView = findViewById(R.id.recyclerViewTasks)
         recyclerView.layoutManager = LinearLayoutManager(this)
 
-        // Example data for tasks
-        val taskList = listOf(
-            TaskItem(name = "Task 1", description = "Description 1")
-        )
-
-        // Initialize the adapter with the task list and set it on the RecyclerView
-        adapter = TaskAdapter(taskList)
+        // Initialize the adapter with an empty list (LiveData will update it)
+        adapter = TaskAdapter(mutableListOf())
         recyclerView.adapter = adapter
 
-        // Handle the "New Task" button click
+        // Observe taskList LiveData and update the RecyclerView when data changes
+        taskViewModel.taskList.observe(this) { tasks ->
+            adapter.updateTaskList(tasks)
+        }
+
+        // Handle the "New Task" button click to add a new task
         val newTaskBtn = findViewById<ExtendedFloatingActionButton>(R.id.newTaskBtn)
         newTaskBtn.setOnClickListener {
             TaskDetails().show(supportFragmentManager, "newTaskTag")

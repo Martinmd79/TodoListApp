@@ -6,14 +6,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class TaskAdapter(private val taskList: List<TaskItem>) :
-    RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
+class TaskAdapter(private var taskList: MutableList<TaskItem>) :
+    RecyclerView.Adapter<TaskViewHolder>() {
 
     // ViewHolder class that holds references to the views in each task item
-    class TaskViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val taskName: TextView = itemView.findViewById(R.id.taskName)
-        val taskDescription: TextView = itemView.findViewById(R.id.taskDescription)
-    }
 
     // Inflate the item_task.xml layout to create a new view
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TaskViewHolder {
@@ -31,4 +27,11 @@ class TaskAdapter(private val taskList: List<TaskItem>) :
 
     // Return the total number of tasks
     override fun getItemCount(): Int = taskList.size
+
+    // Update the task list and refresh the RecyclerView
+    fun updateTaskList(newTaskList: List<TaskItem>) {
+        taskList.clear()
+        taskList.addAll(newTaskList)
+        notifyDataSetChanged()
+    }
 }

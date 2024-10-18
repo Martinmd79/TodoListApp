@@ -1,7 +1,6 @@
 package com.example.todolist
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -19,7 +18,6 @@ class TaskDetails : BottomSheetDialogFragment() {
     ): View? {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_task_details, container, false)
-        Log.d("TaskDetails", "Fragment onCreateView called")
 
         // Initialize ViewModel
         taskViewModel = ViewModelProvider(requireActivity()).get(TaskViewModel::class.java)
@@ -31,8 +29,13 @@ class TaskDetails : BottomSheetDialogFragment() {
 
         // Set save button listener
         saveButton.setOnClickListener {
-            taskViewModel.name.value = taskNameEditText.text.toString()
-            taskViewModel.dscr.value = taskDescEditText.text.toString()
+            val taskName = taskNameEditText.text.toString()
+            val taskDesc = taskDescEditText.text.toString()
+
+            if (taskName.isNotBlank() && taskDesc.isNotBlank()) {
+                val newTask = TaskItem(name = taskName, description = taskDesc)
+                taskViewModel.addTask(newTask) // Add the new task
+            }
 
             // Clear input fields after saving
             taskNameEditText.setText("")
