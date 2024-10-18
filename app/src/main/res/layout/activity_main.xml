@@ -7,29 +7,14 @@
     tools:context=".MainActivity"
     android:id="@+id/mainPage">
 
-    <LinearLayout
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewTasks"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_above="@id/newTaskBtn"
+        android:layout_margin="20dp"
+        />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/tskName"
-            android:text="Task Name"
-            style="@style/HeaderTextStyle"
-            android:layout_margin="20dp"
-            android:layout_gravity="center" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/tskDescr"
-            android:text="Task Description"
-            style="@style/HeaderTextStyle"
-            android:layout_margin="20dp"
-            android:layout_gravity="center" />
-    </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:layout_width="wrap_content"
