@@ -7,4 +7,6 @@
 
     <!-- Add any additional colors you might need -->
     <color name="backgroundLight">#F5F5F5</color>
+    <color name="red">#E2D10101</color>
+
 </resources>
