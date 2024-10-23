@@ -1,6 +1,8 @@
 package com.example.todolist
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -24,17 +26,34 @@ class MainActivity : AppCompatActivity(), SortDialogFragment.SortOptionListener 
 
         // Initialize ViewModel
         taskViewModel = ViewModelProvider(this).get(TaskViewModel::class.java)
+        taskViewModel.loadTasks()
 
         // Initialize RecyclerView
         recyclerView = findViewById(R.id.recyclerViewTasks)
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         // Initialize the adapter with an empty list (LiveData will update it)
-        adapter = TaskAdapter(mutableListOf())
+        adapter = TaskAdapter(mutableListOf(), taskViewModel)
         recyclerView.adapter = adapter
 
         // Initialize the search box
+// Directly filter tasks inside onCreate without adding new objects
         searchEditText = findViewById(R.id.searchEditText)
+        searchEditText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s.toString().trim()
+                adapter.updateTaskList(
+                    taskViewModel.taskList.value?.filter {
+                        it.name.contains(query, ignoreCase = true) ||
+                                it.description.contains(query, ignoreCase = true)
+                    } ?: mutableListOf()
+                )
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
 
         // Initialize the sort button
         sortButton = findViewById(R.id.sortButton)
@@ -67,7 +86,7 @@ class MainActivity : AppCompatActivity(), SortDialogFragment.SortOptionListener 
             }
             SortDialogFragment.SortOption.CREATION_DATE -> {
                 // Sort tasks by creation date (assuming the ID correlates with creation order)
-                currentTasks.sortBy { it.id }
+                currentTasks.sortBy { it.originalPosition }
             }
         }
 
