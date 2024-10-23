@@ -8,6 +8,11 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import java.io.BufferedWriter
 import java.io.OutputStreamWriter
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
 
 class TaskViewModel(application: Application) : AndroidViewModel(application) {
     val taskList = MutableLiveData<MutableList<TaskItem>>(mutableListOf())
@@ -18,42 +23,53 @@ class TaskViewModel(application: Application) : AndroidViewModel(application) {
 
     // Save tasks to internal storage
     fun saveTasks() {
-        val tasks = taskList.value ?: mutableListOf()
-        val jsonString = gson.toJson(tasks)
+        GlobalScope.launch(Dispatchers.IO) {
 
-        try {
-            // Write tasks to internal storage
-            val fileOutputStream = getApplication<Application>().openFileOutput(fileName, Context.MODE_PRIVATE)
-            val writer = BufferedWriter(OutputStreamWriter(fileOutputStream))
-            writer.write(jsonString)
-            writer.close()
-        } catch (e: Exception) {
-            e.printStackTrace()
+            val tasks = taskList.value ?: mutableListOf()
+            val jsonString = gson.toJson(tasks)
+
+            try {
+                // Write tasks to internal storage
+                val fileOutputStream =
+                    getApplication<Application>().openFileOutput(fileName, Context.MODE_PRIVATE)
+                val writer = BufferedWriter(OutputStreamWriter(fileOutputStream))
+                writer.write(jsonString)
+                writer.close()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
         }
     }
 
     // Load tasks from internal storage
     fun loadTasks() {
-        try {
-            // Open the file using openFileInput
-            val fileInputStream = getApplication<Application>().openFileInput(fileName)
-            val inputStreamReader = fileInputStream.reader()
-            val jsonString = inputStreamReader.readText()
+        GlobalScope.launch(Dispatchers.IO) {
 
-            // Convert the JSON back into a list of tasks
-            val type = object : TypeToken<MutableList<TaskItem>>() {}.type
-            val tasks: MutableList<TaskItem> = gson.fromJson(jsonString, type)
+            try {
+                // Open the file using openFileInput
+                val fileInputStream = getApplication<Application>().openFileInput(fileName)
+                val inputStreamReader = fileInputStream.reader()
+                val jsonString = inputStreamReader.readText()
 
-            // Sort tasks: incomplete tasks first, completed tasks at the bottom
-            tasks.sortBy { it.isCompleted }
+                // Convert the JSON back into a list of tasks
+                val type = object : TypeToken<MutableList<TaskItem>>() {}.type
+                val tasks: MutableList<TaskItem> = gson.fromJson(jsonString, type)
 
-            // Post the loaded tasks to LiveData
-            taskList.postValue(tasks)
+                // Sort tasks: incomplete tasks first, completed tasks at the bottom
+                tasks.sortBy { it.isCompleted }
 
-            inputStreamReader.close()
-        } catch (e: Exception) {
-            e.printStackTrace()
+                // Post the loaded tasks to LiveData
+                withContext(Dispatchers.Main) {
+                    taskList.postValue(tasks)
+                }
+
+                inputStreamReader.close()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
+
     }
 
 
