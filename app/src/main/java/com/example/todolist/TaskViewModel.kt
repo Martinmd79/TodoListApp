@@ -4,8 +4,8 @@ import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
+import com.google.firebase.crashlytics.buildtools.reloc.com.google.common.reflect.TypeToken
 import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import java.io.BufferedWriter
 import java.io.OutputStreamWriter
 import kotlinx.coroutines.GlobalScope
@@ -53,7 +53,7 @@ class TaskViewModel(application: Application) : AndroidViewModel(application) {
                 val jsonString = inputStreamReader.readText()
 
                 // Convert the JSON back into a list of tasks
-                val type = object : TypeToken<MutableList<TaskItem>>() {}.type
+                val type = object : com.google.firebase.crashlytics.buildtools.reloc.com.google.common.reflect.TypeToken<MutableList<TaskItem>>() {}.type
                 val tasks: MutableList<TaskItem> = gson.fromJson(jsonString, type)
 
                 // Sort tasks: incomplete tasks first, completed tasks at the bottom

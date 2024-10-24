@@ -2,7 +2,9 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/main_todo_background">
+
 
     <!-- Search Box at the top -->
     <com.google.android.material.textfield.TextInputLayout
@@ -10,7 +12,8 @@
         android:layout_height="wrap_content"
         android:hint="Search"
         android:layout_margin="16dp"
-        android:id="@+id/searchTextInput">
+        android:id="@+id/searchTextInput"
+        >
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/searchEditText"

@@ -9,7 +9,7 @@ import android.widget.EditText
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-class TaskDetails : BottomSheetDialogFragment() {
+class NewTaskFragment : BottomSheetDialogFragment() {
 
     private lateinit var taskViewModel: TaskViewModel
 
@@ -17,7 +17,7 @@ class TaskDetails : BottomSheetDialogFragment() {
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        val view = inflater.inflate(R.layout.fragment_task_details, container, false)
+        val view = inflater.inflate(R.layout.fragment_new_task, container, false)
 
         // Initialize ViewModel
         taskViewModel = ViewModelProvider(requireActivity()).get(TaskViewModel::class.java)

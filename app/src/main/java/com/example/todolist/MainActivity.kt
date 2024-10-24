@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity(), SortDialogFragment.SortOptionListener 
         recyclerView.adapter = adapter
 
         // Initialize the search box
-// Directly filter tasks inside onCreate without adding new objects
+// Directly filter tasks inside onCreate
         searchEditText = findViewById(R.id.searchEditText)
         searchEditText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity(), SortDialogFragment.SortOptionListener 
         // Handle the "New Task" button click to add a new task
         val newTaskBtn = findViewById<ExtendedFloatingActionButton>(R.id.newTaskBtn)
         newTaskBtn.setOnClickListener {
-            TaskDetails().show(supportFragmentManager, "newTaskTag")
+            NewTaskFragment().show(supportFragmentManager, "newTaskTag")
         }
     }
 

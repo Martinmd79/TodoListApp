@@ -41,5 +41,4 @@
         <item name="android:background">@color/white</item>
         <item name="android:padding">8dp</item>
     </style>
-
 </resources>
