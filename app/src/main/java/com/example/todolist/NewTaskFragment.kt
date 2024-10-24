@@ -1,5 +1,6 @@
 package com.example.todolist
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,11 +9,13 @@ import android.widget.Button
 import android.widget.EditText
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.google.android.material.snackbar.Snackbar
 
 class NewTaskFragment : BottomSheetDialogFragment() {
 
     private lateinit var taskViewModel: TaskViewModel
 
+    @SuppressLint()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
@@ -29,21 +32,33 @@ class NewTaskFragment : BottomSheetDialogFragment() {
 
         // Set save button listener
         saveButton.setOnClickListener {
-            val taskName = taskNameEditText.text.toString()
-            val taskDesc = taskDescEditText.text.toString()
+            val taskName = taskNameEditText.text.toString().trim()
+            val taskDesc = taskDescEditText.text.toString().trim()
 
-            if (taskName.isNotBlank() && taskDesc.isNotBlank()) {
+            if (taskName.isBlank()) {
+                // Show Snackbar if task name is empty
+                Snackbar.make(view, "Task name cannot be empty", Snackbar.LENGTH_LONG).show()
+            } else {
+                // Proceed with task creation if task name is valid
                 val newTask = TaskItem(name = taskName, description = taskDesc)
                 taskViewModel.addTask(newTask) // Add the new task
+
+                // add a snackbar message after adding a task
+                Snackbar.make(requireActivity().findViewById(R.id.recyclerViewTasks),
+                    "New task '${newTask.name}' added successfully",
+                    Snackbar.LENGTH_SHORT).show()
+
+
+                // Clear input fields after saving
+                taskNameEditText.setText("")
+                taskDescEditText.setText("")
+
+                // Dismiss the dialog
+                dismiss()
+
             }
 
 
-            // Clear input fields after saving
-            taskNameEditText.setText("")
-            taskDescEditText.setText("")
-
-            // Dismiss the dialog
-            dismiss()
         }
 
         return view

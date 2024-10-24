@@ -2,6 +2,7 @@ package com.example.todolist
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import com.google.firebase.crashlytics.buildtools.reloc.com.google.common.reflect.TypeToken
@@ -83,6 +84,10 @@ class TaskViewModel(application: Application) : AndroidViewModel(application) {
 
         currentList.add(task)
         taskList.value = currentList
+
+        //log when a new task is added
+        Log.d("TaskViewModel", "New Task Added: ${task.name}, ${task.description}")
+
         saveTasks() // Save to file after adding
     }
 

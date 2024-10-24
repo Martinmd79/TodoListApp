@@ -1,6 +1,7 @@
 package com.example.todolist
 
 import android.graphics.Paint
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
@@ -38,6 +39,10 @@ class TaskAdapter(
         // Toggle task completion status when the completeButton is clicked
         holder.completeButton.setOnClickListener {
             task.isCompleted = !task.isCompleted
+
+            // Log task completion status
+            Log.d("TaskAdapter", "Task '${task.name}' marked as ${if (task.isCompleted) "completed" else "incomplete"}")
+
 
             // Update the task in the ViewModel to persist the state
             taskViewModel.updateTask(task)

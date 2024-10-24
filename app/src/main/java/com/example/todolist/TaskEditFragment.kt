@@ -8,6 +8,7 @@ import android.widget.Button
 import android.widget.EditText
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.ViewModelProvider
+import com.google.android.material.snackbar.Snackbar
 
 class TaskEditFragment : DialogFragment() {
 
@@ -43,7 +44,7 @@ class TaskEditFragment : DialogFragment() {
         // Find views by ID
         val taskNameEditText = view.findViewById<EditText>(R.id.editTaskName)
         val taskDescEditText = view.findViewById<EditText>(R.id.editTaskDescription)
-        val saveButton = view.findViewById<Button>(R.id.saveTaskButton)
+        val updateButton = view.findViewById<Button>(R.id.updateTaskButton)
         val deleteButton = view.findViewById<Button>(R.id.deleteTaskButton)
 
         // Pre-fill with existing task data
@@ -51,16 +52,28 @@ class TaskEditFragment : DialogFragment() {
         taskDescEditText.setText(task.description)
 
         // Handle save button click
-        saveButton.setOnClickListener {
+        updateButton.setOnClickListener {
             task.name = taskNameEditText.text.toString()
             task.description = taskDescEditText.text.toString()
             taskViewModel.updateTask(task) // Update task in ViewModel
+
+            // add a snackbar message after updating a task
+            Snackbar.make(requireActivity().findViewById(R.id.recyclerViewTasks),
+                "The task ${task.name} is updated",
+                Snackbar.LENGTH_SHORT).show()
+
             dismiss() // Close the dialog
         }
 
         // Handle delete button click
         deleteButton.setOnClickListener {
             taskViewModel.deleteTask(position) // Delete the task from ViewModel
+
+            // add a snackbar message after updating a task
+            Snackbar.make(requireActivity().findViewById(R.id.recyclerViewTasks),
+                "The task ${task.name} is deleted",
+                Snackbar.LENGTH_SHORT).show()
+
             dismiss() // Close the dialog
         }
 

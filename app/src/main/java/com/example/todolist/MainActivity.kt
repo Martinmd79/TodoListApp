@@ -3,6 +3,7 @@ package com.example.todolist
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -37,7 +38,7 @@ class MainActivity : AppCompatActivity(), SortDialogFragment.SortOptionListener 
         recyclerView.adapter = adapter
 
         // Initialize the search box
-// Directly filter tasks inside onCreate
+        // Directly filter tasks inside onCreate
         searchEditText = findViewById(R.id.searchEditText)
         searchEditText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -89,6 +90,9 @@ class MainActivity : AppCompatActivity(), SortDialogFragment.SortOptionListener 
                 currentTasks.sortBy { it.originalPosition }
             }
         }
+
+        // Log sorted task list
+        Log.d("MainActivity", "Tasks sorted alphabetically: ${currentTasks.map { it.name }}")
 
         // Update the adapter with the sorted list
         adapter.updateTaskList(currentTasks)
