@@ -42,13 +42,10 @@ class TaskDeletionTest {
     fun taskDeletionTest() {
         // Click the "New Task" button to add a new task
         onView(withId(R.id.newTaskBtn)).perform(click())
-
         // Enter task name
         onView(withId(R.id.name)).perform(typeText("Test Task"), closeSoftKeyboard())
-
         // Enter task description
         onView(withId(R.id.desc)).perform(typeText("Test Description"), closeSoftKeyboard())
-
         //  Click the save button to add the task
         onView(withId(R.id.saveBtn)).perform(click())
 
@@ -60,10 +57,8 @@ class TaskDeletionTest {
                     clickChildViewWithId(R.id.infoButton)
                 )
             )
-
         // Click the "Delete Task" button in the TaskEditFragment
         onView(withId(R.id.deleteTaskButton)).perform(click())
-
         // Verify that the task is no longer in the RecyclerView
         onView(withText("Test Task")).check(doesNotExist())
     }

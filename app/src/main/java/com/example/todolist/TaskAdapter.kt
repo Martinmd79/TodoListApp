@@ -68,7 +68,6 @@ class TaskAdapter(
     fun updateTaskList(newTaskList: List<TaskItem>) {
         taskList.clear()
         taskList.addAll(newTaskList)
-        // Do not automatically call updateTaskOrder here to avoid overriding external sorting
         notifyDataSetChanged()
     }
 
