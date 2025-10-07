@@ -43,6 +43,26 @@ class TaskViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun saveTasksSync() {
+        GlobalScope.launch(Dispatchers.IO) {
+
+            val tasks = taskList.value ?: mutableListOf()
+            val jsonString = gson.toJson(tasks)
+
+            try {
+                // Write tasks to internal storage
+                val fileOutputStream =
+                    getApplication<Application>().openFileOutput(fileName, Context.MODE_PRIVATE)
+                val writer = BufferedWriter(OutputStreamWriter(fileOutputStream))
+                writer.write(jsonString)
+                writer.close()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+        }
+    }
+
     // Load tasks from internal storage
     fun loadTasks() {
         GlobalScope.launch(Dispatchers.IO) {
